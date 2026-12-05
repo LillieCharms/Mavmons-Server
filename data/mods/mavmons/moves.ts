@@ -1995,7 +1995,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Hits 7 times.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', target, "Light That Burns the Sky", target);
+			this.add('-anim', source, "Light That Burns the Sky", target);
 		},
 		pp: 10,
 		priority: 0,

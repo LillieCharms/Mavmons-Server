@@ -780,7 +780,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 			if (pokemon.hp && pokemon.hp <= pokemon.maxhp / 2) {
 				this.effectState.used = true;
 
-				this.add('-ability', pokemon, 'Second Wind');
+				this.add('-ability', pokemon, 'Strengthen me, Shadow Dragons');
 
 				this.heal(pokemon.baseMaxhp);
 				this.boost({atk: 1, def: 1, spa: 1, spd: 1, spe: 1}, pokemon);
