@@ -2253,7 +2253,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			},
 		},
 		onUseMoveMessage(source, target, move) {
-			if (!source.hasAbility('flowersdream')) return;
+			if (!source.hasAbility('fragiledream')) return;
 
 			source.m.jaronaCounter =
 			(source.m.jaronaCounter || 0) + 1;

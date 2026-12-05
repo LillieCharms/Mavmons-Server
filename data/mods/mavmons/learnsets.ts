@@ -281,7 +281,6 @@ export const Learnsets: {[speciesid: string]: LearnsetData} = {
 			extremespeed: ["9L1"],
 			earthquake: ["9L1"],
 			electricterrain: ["9L1"],
-			glaiverush: ["9L1"],
 			moonblast: ["9L1"],
 			playrough: ["9L1"],
 			shadowball: ["9L1"],
