@@ -284,7 +284,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		types: ["Dragon", "Dark"],
 		gender: "M",
 		baseStats: {hp: 255, atk: 150, def: 70, spa: 155, spd: 70, spe: 77},
-		abilities: {0: "End of Dormancy", 1: "Prism Armor", H: `"Strengthen me, Shadow Dragons!"`},
+		abilities: {0: "End of Dormancy", 1: "Prism Armor", H: "Strengthen me, Shadow Dragons!"},
 		weightkg: 175,
 	},
 	frost: {

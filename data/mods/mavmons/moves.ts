@@ -820,7 +820,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 				return Math.floor(damage / 4);
 			}
 		},
-		flags: {mirror: 1, metronome: 1, cantusetwice: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		target: "normal",
 		type: "???",
 		contestType: "Cute",
@@ -1975,7 +1975,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Never misses.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', target, "Blizzard", target);
+			this.add('-anim', source, "Blizzard", target);
 		},
 		pp: 5,
 		priority: 0,
@@ -1999,7 +1999,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 		pp: 10,
 		priority: 0,
-		flags: { protect: 1, mirror: 1, bullet: 1, metronome: 1},
+		flags: {mirror: 1, bullet: 1, metronome: 1},
 		multihit: 7,
 		secondary: null,
 		target: "normal",
