@@ -94,7 +94,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		name: "Lewyn",
 		types: ["Water", "Steel"],
 		gender: "M",
-		baseStats: {hp: 100, atk: 90, def: 110, spa: 165, spd: 110, spe: 92},
+		baseStats: {hp: 110, atk: 90, def: 110, spa: 165, spd: 110, spe: 92},
 		abilities: {0: "Laser Pressure", 1: "Quick Super Jump", H: "Sniper"},
 		weightkg: 75,
 	},
@@ -302,7 +302,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		types: ["Ghost"],
 		gender: "M",
 		baseStats: {hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 160},
-		abilities: {0: "Sword of Ruin", 1: "To Kill Dracula", H: "Backdash"},
+		abilities: {0: "Sword of Ruin", 1: "To Kill Dracula"},
 		weightkg: 75,
 	},
 	marblestatue: {
