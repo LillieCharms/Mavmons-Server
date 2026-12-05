@@ -816,7 +816,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Hyper Beam", target);
 		},
 		flags: {mirror: 1, metronome: 1, cantusetwice: 1},
-		ignoreAbility: true,
 		target: "normal",
 		type: "???",
 		contestType: "Cute",
@@ -886,7 +885,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Earth Power", target);
 		},
 		damageCallback(source, target) {
-			return Math.floor(target.baseMaxhp * 0.35);
+			return Math.floor(target.baseMaxhp * 0.25);
 		},
 		secondary: {
 			chance: 100,
@@ -1424,6 +1423,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		this.add('-anim', source, "Poltergeist", target);
 		},
 		isZ: "lesbiumz",
+		ignoreImmunity: {'Electric': true},		
 		breaksProtect: true,
 		secondary: {
 					chance: 100,
@@ -2411,6 +2411,65 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		zMove: {effect: 'clearnegativeboost'},
 		contestType: "Cute",
 	},
+	ikeyshield: {
+		num: -72,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Ikey Shield",
+		pp: 10,
+		priority: 4,
+		shortDesc: "Ike ROB is -3.",
+		flags: {noassist: 1, failcopycat: 1},
+		stallingMove: true,
+		volatileStatus: 'spikyshield',
+		onPrepareHit(pokemon) {
+			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
+		},
+		onHit(pokemon) {
+			pokemon.addVolatile('stall');
+		},
+		condition: {
+			duration: 1,
+			onStart(target) {
+				this.add('-singleturn', target, 'move: Protect');
+			},
+			onTryHitPriority: 3,
+			onTryHit(target, source, move) {
+				if (!move.flags['protect']) {
+					if (['gmaxoneblow', 'gmaxrapidflow'].includes(move.id)) return;
+					if (move.isZ || move.isMax) target.getMoveHitData(move).zBrokeProtect = true;
+					return;
+				}
+				if (move.smartTarget) {
+					move.smartTarget = false;
+				} else {
+					this.add('-activate', target, 'move: Protect');
+				}
+				const lockedmove = source.getVolatile('lockedmove');
+				if (lockedmove) {
+					// Outrage counter is reset
+					if (source.volatiles['lockedmove'].duration === 2) {
+						delete source.volatiles['lockedmove'];
+					}
+				}
+				if (this.checkMoveMakesContact(move, source, target)) {
+					this.damage(1, source, target);
+				}
+				return this.NOT_FAIL;
+			},
+			onHit(target, source, move) {
+				if (move.isZOrMaxPowered && this.checkMoveMakesContact(move, source, target)) {
+					this.damage(1, source, target);
+				}
+			},
+		},
+		secondary: null,
+		target: "self",
+		type: "Steel",
+		zMove: {boost: {def: 1}},
+		contestType: "Tough",
+	},
 	// Below are vanilla moves altered by custom interractions
 	bounce: {
 		num: 340,
@@ -3246,7 +3305,67 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		secondary: null,
 		target: "any",
 		type: "Fighting",
-		contestType: "Beautiful",
+		contestType: "Beautiful",	
+	},
+	wickedtorque: {
+		num: 897,
+		accuracy: 100,
+		basePower: 100,
+		category: "Physical",
+		isNonstandard: "Unobtainable",
+		name: "Wicked Torque",
+		pp: 10,
+		priority: 0,
+		flags: {
+			protect: 1, failencore: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1,
+			failcopycat: 1, failmimic: 1, failinstruct: 1, nosketch: 1,
+		},
+		secondary: {
+			chance: 10,
+			status: 'slp',
+		},
+		target: "normal",
+		type: "Dark",
+	},
+	blazingtorque: {
+		num: 896,
+		accuracy: 100,
+		basePower: 100,
+		category: "Physical",
+		isNonstandard: "Unobtainable",
+		name: "Blazing Torque",
+		pp: 10,
+		priority: 0,
+		flags: {
+			protect: 1, failencore: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1,
+			failcopycat: 1, failmimic: 1, failinstruct: 1, nosketch: 1,
+		},
+		secondary: {
+			chance: 30,
+			status: 'brn',
+		},
+		target: "normal",
+		type: "Fire",
+	},
+	refresh: {
+		num: 287,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		isNonstandard: "Past",
+		name: "Refresh",
+		pp: 5,
+		priority: 0,
+		flags: {snatch: 1, metronome: 1},
+		onHit(pokemon) {
+			if (['', 'slp', 'frz'].includes(pokemon.status)) return false;
+			pokemon.cureStatus();
+		},
+		secondary: null,
+		target: "self",
+		type: "Normal",
+		zMove: {effect: 'heal'},
+		contestType: "Cute",
 	},
 	defog: {
 		num: 432,
