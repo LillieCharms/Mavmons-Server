@@ -2422,7 +2422,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Ike ROB is -3.",
 		flags: {noassist: 1, failcopycat: 1},
 		stallingMove: true,
-		volatileStatus: 'spikyshield',
+		volatileStatus: 'ikeyshield',
 		onPrepareHit(pokemon) {
 			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
 		},
