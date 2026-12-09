@@ -821,7 +821,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 				this.add('-activate', target, 'move: Protect');
 			}
 		},
-		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
+		flags: {mirror: 1, metronome: 1, cantusetwice: 1},
 		target: "normal",
 		type: "???",
 		contestType: "Cute",

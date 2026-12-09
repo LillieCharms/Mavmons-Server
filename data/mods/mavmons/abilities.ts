@@ -1061,6 +1061,23 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 
 			this.add('-formechange', target, 'Flowery-Omega');
 		},
+		onUpdate(pokemon) {
+			if (
+				pokemon.species.id === 'floweryomega' &&
+				pokemon.hp * 2 > pokemon.maxhp &&
+				pokemon.m.omegaTransformed
+			) {
+				pokemon.m.omegaTransformed = false;
+
+				pokemon.formeChange(
+					'Flowery',
+					this.effect,
+					true
+				);
+
+				this.add('-formechange', pokemon, 'Flowery');
+			}
+		},
 		//hazard ignoring handled in battle-actions.ts
 		flags: {breakable: 1},
 		name: "Fragile Dream",
@@ -1138,18 +1155,9 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		num: -41,
 	},
 	advantage: {
-		onAnyDamage(damage, target, source, effect) {
-			if (!source || source === target) return;
-			if (!target.status) return;
-
-			if (
-				target.status === 'brn' ||
-				target.status === 'psn' ||
-				target.status === 'tox'
-			) {
-				if (effect.id === 'brn' || effect.id === 'psn' || effect.id === 'tox') {
-				return damage * 2;
-				}
+		onDamage(damage, target, source, effect) {
+			if (['brn', 'psn', 'tox'].includes(effect.id)) {
+				return this.chainModify(2);
 			}
 		},
 		flags: {breakable: 1},

@@ -177,7 +177,7 @@ export class BattleActions {
 		}
 
 		if (
-		!pokemon.hasAbility('Flowers Dream') ||
+		!pokemon.hasAbility('Fragile Dream') ||
 		pokemon.hp < pokemon.maxhp
 		) {
 		this.battle.runEvent('EntryHazard', pokemon);
