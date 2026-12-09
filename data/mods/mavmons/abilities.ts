@@ -1163,7 +1163,8 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 					const damage = target.status === 'tox'
 						? target.getStatusState().toxicStage * Math.floor(target.maxhp / 16)
 						: Math.floor(target.maxhp / (target.status === 'brn' ? 16 : 8));
-
+					
+					this.add('-activate', pokemon, 'ability: Advantage');
 					this.damage(damage, target, pokemon, this.effect);
 				}
 			}
