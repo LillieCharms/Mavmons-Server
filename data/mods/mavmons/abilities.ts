@@ -1137,4 +1137,25 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		rating: 4,
 		num: -41,
 	},
+	advantage: {
+		onAnyDamage(damage, target, source, effect) {
+			if (!source || source === target) return;
+			if (!target.status) return;
+
+			if (
+				target.status === 'brn' ||
+				target.status === 'psn' ||
+				target.status === 'tox'
+			) {
+				if (effect.id === 'brn' || effect.id === 'psn' || effect.id === 'tox') {
+				return damage * 2;
+				}
+			}
+		},
+		flags: {breakable: 1},
+		name: "Advantage",
+		shortDesc: "Opponent takes x2 residual damage from status ailments.",
+		rating: 4,
+		num: -42,
+	},
 };

@@ -815,9 +815,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Sparkling Aria", target);
 			this.add('-anim', source, "Hyper Beam", target);
 		},
-		onModifyDamage(damage, source, target, move) {
+		onTryHit(target, source, move) {
 			if (target.volatiles['protect']) {
-				return Math.floor(damage / 4);
+				move.basePower = Math.floor(move.basePower / 4);
+				this.add('-activate', target, 'move: Protect');
 			}
 		},
 		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},

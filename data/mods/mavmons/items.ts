@@ -76,9 +76,8 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			}
 		},
 		onTakeItem(item, source) {
-			this.add('c', 'Susie',`As if I would let YOU take this from me!`);
-			if (!this.activeMove) return false;
-			if (this.activeMove.id !== 'knockoff' && this.activeMove.id !== 'thief' && this.activeMove.id !== 'covet') return false;
+			this.add('c', 'Susie', `As if I would let YOU take this from me!`);
+			return false;
 		},
 		itemUser: ["Susie"],
 		num: -6,

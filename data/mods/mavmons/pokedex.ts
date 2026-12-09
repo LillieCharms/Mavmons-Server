@@ -256,7 +256,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		name: "Raiden Shogun",
 		types: ["Electric", "Ghost"],
 		gender: "F",
-		baseStats: {hp: 110, atk: 135, def: 80, spa: 105, spd: 80, spe: 145},
+		baseStats: {hp: 110, atk: 135, def: 80, spa: 105, spd: 80, spe: 150},
 		abilities: {0: "Shard of Euthymia", 1: "Lightning Rod", H: "Air Lock"},
 		weightkg: 75,
 	},
@@ -302,7 +302,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		types: ["Ghost"],
 		gender: "M",
 		baseStats: {hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 160},
-		abilities: {0: "Sword of Ruin", 1: "To Kill Dracula"},
+		abilities: {0: "Sword of Ruin", 1: "To Kill Dracula", H: "Advantage"},
 		weightkg: 75,
 	},
 	marblestatue: {
