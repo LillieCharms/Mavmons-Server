@@ -1074,7 +1074,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 					this.effect,
 					true
 				);
-
+				this.add('c', 'Flowery', 'What a predictable creature!');
 				this.add('-formechange', pokemon, 'Flowery');
 			}
 		},
@@ -1155,9 +1155,17 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		num: -41,
 	},
 	advantage: {
-		onDamage(damage, target, source, effect) {
-			if (['brn', 'psn', 'tox'].includes(effect.id)) {
-				return this.chainModify(2);
+		onResidual(pokemon) {
+			for (const target of pokemon.side.foe.active) {
+				if (!target || !target.hp) continue;
+
+				if (['brn', 'psn', 'tox'].includes(target.status)) {
+					const damage = target.status === 'tox'
+						? target.getStatusState().toxicStage * Math.floor(target.maxhp / 16)
+						: Math.floor(target.maxhp / (target.status === 'brn' ? 16 : 8));
+
+					this.damage(damage, target, pokemon, this.effect);
+				}
 			}
 		},
 		flags: {breakable: 1},
