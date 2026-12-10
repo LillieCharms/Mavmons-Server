@@ -1574,7 +1574,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	saction: {
 			num: -46,
 			accuracy: 100,
-			basePower: 90,
+			basePower: 100,
 			category: "Physical",
 			name: "S-Action",
 			shortDesc: "Performs a random S-Action.",
