@@ -2611,17 +2611,21 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 80,
 		category: "Physical",
 		name: "Nohrian Acrobatics",
-		shortDesc: "Boosts Sp. Atk by 2 stages.",
+		shortDesc: "Switches user out only on first turn.",
+		onTry(source) {
+			if (source.activeMoveActions > 1) {
+				this.hint("Nohrian Acrobatics only works on your first turn out.");
+				return false;
+			}
+		},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', source, "Extreme Evoboost", target);
+			this.add('-anim', source, "U-Turn", target);
 		},
+		selfSwitch: true,
 		pp: 20,
 		priority: 1,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		boosts: {
-			spe: 2,
-		},
 		target: "normal",
 		type: "Dark",
 		contestType: "Cool",
