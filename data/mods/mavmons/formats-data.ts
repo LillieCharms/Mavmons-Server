@@ -131,4 +131,8 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
 	},
+	x: {
+		tier: "MV Ubers",
+		doublesTier: "DMV Ubers",
+	},
 };

@@ -344,6 +344,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		abilities: {0: "Chlorophyll", 1: "Flower Garden", H: "The Truth"},
 		weightkg: 75,
 	},
+	x: {
+		num: 2023,
+		name: "X",
+		types: ["Normal", "Steel"],
+		gender: "M",
+		baseStats: {hp: 100, atk: 110, def: 130, spa: 100, spd: 100, spe: 100},
+		abilities: {0: "Mega Launcher", 1: "Trace", H: "Variable Weapons System"},
+		weightkg: 75,
+	},
 	wochien: {
 		num: 1001,
 		name: "Wo-Chien",

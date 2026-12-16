@@ -243,16 +243,25 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		num: 1123,
 		gen: 8,
 	},
-	nahidiumz: {
-		name: "Nahidium Z",
-		desc: "If held by Nahida with Scheme of Acuity, it can use Illusory rtburst.",
-		spritenum: 635,
-		onTakeItem: false,
-		zMove: "Illusory Heartburst",
-		zMoveFrom: "Scheme of Acuity",
-		itemUser: ["Nahida"],
-		num: -7,
+		armorparts: {
+		name: "Armor Parts",
+		desc: "If X, reduce damage by 10% and changes Charge Up to Special Weapons Charge.",
+		spritenum: 753,
+		onSourceModifyDamage(damage, source, target, move) {
+            return this.chainModify(0.9);
+        },
+		onStart(pokemon) {
+			for (const moveSlot of pokemon.moveSlots) {
+				if (moveSlot.id === 'chargeup') {
+					moveSlot.id = 'specialweaponcharge';
+					moveSlot.move = this.dex.moves.get('specialweaponcharge').name;
+				}
+			}
+		},
+		itemUser: ["X"],
+		num: -15,
 		gen: 9,
+		rating: 4,
 	},
 	geniumz: {
 		name: "Genium Z",

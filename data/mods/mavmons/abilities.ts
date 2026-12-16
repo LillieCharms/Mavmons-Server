@@ -1175,4 +1175,20 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		rating: 4,
 		num: -42,
 	},
+	variableweaponssystem: {
+		onPrepareHit(source, target, move) {
+			if (this.effectState.variableweaponssystem) return;
+			if (move.hasBounced || move.flags['futuremove'] || move.sourceEffect === 'snatch' || move.callsMove) return;
+			const type = move.type;
+			if (type && type !== '???' && source.getTypes().join() !== type) {
+				if (!source.setType(type)) return;
+				this.effectState.variableweaponssystem = true;
+				this.add('-start', source, 'typechange', type, '[from] ability: Variable Weapons System');
+			}
+		},
+		name: "Variable Weapons System",
+		shortDesc: "Changes type when using a move, does not revert on switch.",
+		rating: 4,
+		num: -43,
+	},
 };
