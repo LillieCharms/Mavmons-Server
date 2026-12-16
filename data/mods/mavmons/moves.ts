@@ -365,7 +365,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		name: "Three Hit String",
 		pp: 10,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1},
+		flags: {protect: 1, mirror: 1},
 		critRatio: 2,
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
@@ -390,7 +390,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Removes user-side hazards and sets Caltrops.",
 		pp: 10,
 		priority: -1,
-		flags: {protect: 1, mirror: 1},
+		flags: {contact: 1, protect: 1, mirror: 1},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Make it Rain", target);
@@ -539,7 +539,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		name: "Trizooka",
 		pp: 5,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, bypasssub: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1, bypasssub: 1},
 		onEffectiveness(typeMod, target, type) {
 			if (type === 'Fighting') return 1;
 		},
@@ -1135,7 +1135,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Blue Flare", target);
 		},
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1},
 		secondary: null,
 		target: "normal",
 		type: "Fire",
@@ -1214,7 +1214,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 		pp: 10,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, bullet: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, bullet: 1, metronome: 1},
 		multihit: 5,
 		secondary: null,
 		target: "normal",
@@ -1537,7 +1537,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 		pp: 5,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1},
 		onAfterMoveSecondarySelf(pokemon, target, move) {
 			if (!target || target.fainted || target.hp <= 0) this.boost({atk: 3}, pokemon, pokemon, move);
 		},
@@ -1749,7 +1749,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "If a foe is switching out, hits it at 3x power.",
 		pp: 10,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1},
 		beforeTurnCallback(pokemon) {
 			for (const side of this.sides) {
 				if (side.hasAlly(pokemon)) continue;
@@ -2015,7 +2015,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Hits one additional time if foe does not faint.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', target, "Hyper Beam", target);
+			this.add('-anim', source, "Hyper Beam", target);
 		},
 		onAfterMove(source, target, move) {
 			if (!source.hp || !target.hp) return;
@@ -2036,10 +2036,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 120,
 		category: "Special",
 		name: "Dragon Thunder",
-		shortDesc: "Paralyzes foe, boosts Def and SpD by 1.",
+		shortDesc: "Paralyzes foe, boosts Def/SpD by 1.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', target, "Thunder Punch", target);
+			this.add('-anim', source, "Thunder Punch", target);
 		},
 		self: {
 			boosts: {
@@ -2049,7 +2049,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 		pp: 15,
 		priority: 0,
-		flags: {protect: 1, mirror: 1, bullet: 1, metronome: 1},
+		flags: {contact: 1, protect: 1, mirror: 1, bullet: 1, metronome: 1},
 		secondary: {
 			chance: 100,
 			status: 'par',
@@ -2173,7 +2173,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Removes the hazards on the user's side.",
 		pp: 15,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Blazing Torque", target);
@@ -2219,7 +2219,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 91,
 		category: "Physical",
 		name: "Leaf it to me!",
-		shortDesc: "Flowery attack! Triple crit wow!",
+		shortDesc: "My awesome attack! Tripled crit chance!",
 		pp: 15,
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, punch: 1},
@@ -2243,7 +2243,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 		category: "Physical",
 		name: "Jarona!",
-		shortDesc: "Flowery attack! 5th hit has bonus damage! Nothing else!",
+		shortDesc: "My Jarona! 5th hit has bonus damage! Nothing else!",
 		pp: 15,
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, punch: 1},
@@ -2306,7 +2306,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		accuracy: 100,
 		basePower: 0,
 		category: "Status",
-		shortDesc: "So Charming! Lowers your Atk/SpA by 1 & taunts you!",
+		shortDesc: "So Charming! Lowers your Atk/SpA & taunts you!",
 		name: "WinningSmile",
 		pp: 15,
 		priority: 1,
@@ -2365,6 +2365,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			onEffectiveness(typeMod, target, type) {
 				if (type === 'Ghost') return 1;
 			},
+			onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Grass Knot", target);
+			},
 			multihit: 4,
 			secondary: null,
 			target: "normal",
@@ -2379,6 +2383,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		category: "Physical",
 		name: "Garden Shears",
 		shortDesc: "Always results in a critical hit.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Tachyon Cutter", target);
+			},
 		pp: 10,
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1},
@@ -2396,6 +2404,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		pp: 5,
 		priority: 0,
 		flags: {snatch: 1, heal: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Milk Drink", target);
+		},
 		onHit(pokemon) {
 			let factor = 0.5;
 			switch (pokemon.effectiveWeather()) {
@@ -2425,11 +2437,13 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		name: "Ikey Shield",
 		pp: 10,
 		priority: 4,
-		shortDesc: "Ike ROB is -3.",
+		shortDesc: "Ike ROB is -3",
 		flags: {noassist: 1, failcopycat: 1},
 		stallingMove: true,
 		volatileStatus: 'ikeyshield',
 		onPrepareHit(pokemon) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Protect", pokemon);
 			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
 		},
 		onHit(pokemon) {
