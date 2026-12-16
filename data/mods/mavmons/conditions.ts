@@ -192,4 +192,14 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
             this.effectState.target.removeVolatile('retaliatoryblow');
         },
     },
+	savageblow: {
+        name: "Savage Blow",
+
+        onSwitchIn(pokemon) {
+            if (pokemon.side !== this.effectState.target.side) {
+                this.damage(pokemon.maxhp * 0.15, pokemon);
+                pokemon.side.foe.removeSideCondition('savageblow');
+            }
+        },
+    },
 };

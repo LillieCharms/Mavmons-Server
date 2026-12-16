@@ -2490,6 +2490,143 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		zMove: {boost: {def: 1}},
 		contestType: "Tough",
 	},
+	stormtornado: {
+		num: -73,
+		accuracy: 100,
+		basePower: 95,
+		category: "Special",
+		name: "Storm Tornado",
+		shortDesc: "No additional effects.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Whirlwind", target);
+		},
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Flying",
+		contestType: "Cool",
+	},
+	chargeshot: {
+		num: -74,
+		accuracy: 100,
+		basePower: 110,
+		category: "Special",
+		name: "Charge Shot",
+		shortDesc: "No additional effects.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Whirlwind", target);
+		},
+		pp: 15,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Normal",
+		contestType: "Cool",
+	},
+	chargeup: {
+		num: -75,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Charge Up",
+		shortDesc: "Boosts Sp. Atk by 1 stage.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Meditate", target);
+		},
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		boosts: {
+			spa: 1,
+		},
+		target: "normal",
+		type: "Normal",
+		contestType: "Cool",
+	},
+	specialweaponcharge: {
+		num: -76,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Special Weapons Charge",
+		shortDesc: "Boosts Sp. Atk by 2 stages.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Extreme Evoboost", target);
+		},
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		boosts: {
+			spe: 2,
+		},
+		target: "normal",
+		type: "Normal",
+		contestType: "Cool",
+	},
+	trample: {
+		num: -77,
+		accuracy: 100,
+		basePower: 120,
+		category: "Physical",
+		name: "Trample",
+		shortDesc: "Deals Half damage to airborne targets.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Stomp", target);
+		},
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Dragon",
+		contestType: "Cool",
+	},
+	flowerscroll: {
+		num: -78,
+		accuracy: 100,
+		basePower: 0,
+		category: "Special",
+		name: "Flower Scroll",
+		shortDesc: "+1 Priority. Hits twice.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Flame Burst", target);
+		},
+		pp: 15,
+		priority: 1,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		multihit: 2,
+		target: "normal",
+		type: "Fire",
+		contestType: "Cool",
+	},
+	nohrianacrobatics: {
+		num: -79,
+		accuracy: 100,
+		basePower: 80,
+		category: "Physical",
+		name: "Nohrian Acrobatics",
+		shortDesc: "Boosts Sp. Atk by 2 stages.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Extreme Evoboost", target);
+		},
+		pp: 20,
+		priority: 1,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		boosts: {
+			spe: 2,
+		},
+		target: "normal",
+		type: "Dark",
+		contestType: "Cool",
+	},
+
 	// Below are vanilla moves altered by custom interractions
 	bounce: {
 		num: 340,

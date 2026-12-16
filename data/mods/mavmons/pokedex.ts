@@ -266,7 +266,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		types: ["Dragon", "Dark"],
 		gender: "F",
 		baseStats: {hp: 140, atk: 154, def: 82, spa: 102, spd: 92, spe: 100},
-		abilities: {0: "DevilsKnife", 1: "Intimidate", H: "Defiant"},
+		abilities: {0: "DevilsKnife", 1: "Intimidate", H: "Friend Guard"},
 		weightkg: 75,
 	},
 	soren: {
@@ -351,6 +351,15 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		gender: "M",
 		baseStats: {hp: 100, atk: 110, def: 130, spa: 100, spd: 100, spe: 100},
 		abilities: {0: "Mega Launcher", 1: "Trace", H: "Variable Weapons System"},
+		weightkg: 75,
+	},
+	camilla: {
+		num: 2023,
+		name: "Camilla",
+		types: ["Dragon", "Poison"],
+		gender: "F",
+		baseStats: {hp: 105, atk: 150, def: 135, spa: 80, spd: 135, spe: 105},
+		abilities: {0: "Queenly Majesty", 1: "Rose's Thorns", H: "Savage Blow"},
 		weightkg: 75,
 	},
 	wochien: {

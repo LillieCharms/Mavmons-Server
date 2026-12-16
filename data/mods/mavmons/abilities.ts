@@ -1191,4 +1191,30 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		rating: 4,
 		num: -43,
 	},
+	rosesthorns: {
+		// airborneness implemented in sim/pokemon.js:Pokemon#isGrounded
+		onDamagingHit(damage, target, source, move) {
+			if (this.checkMoveMakesContact(move, source, target)) {
+				if (this.randomChance(3, 10)) {
+					source.trySetStatus('psn', target);
+				}
+			}
+		},
+		name: "Rose's Thorns",
+		shortDesc: "User is Levitating, when hit by a contact move, 30% to poison attacker.",
+		rating: 4,
+		num: -44,
+	},
+	savageblow: {
+		// airborneness implemented in sim/pokemon.js:Pokemon#isGrounded
+		onSourceFaint(target, source, effect) {
+            if (source === this.effectState.target) {
+                source.side.foe.addSideCondition('savageblow');
+            }
+        },
+		name: "Savage Blow",
+		shortDesc: "User is Levitating, when KOing a target the incoming Pokemon loses 15% max HP.",
+		rating: 4,
+		num: -45,
+	},
 };
