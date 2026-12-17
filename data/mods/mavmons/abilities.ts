@@ -740,7 +740,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 			// Allow healing at 25% HP or below.
 			if (target.hp <= target.maxhp / 4) return;
 			this.add('-ability', holder, 'Divisive Resourcefulness');
-			return false;
+			return 0;
 		},
 		name: "Divisive Resourcefulness",
 		shortDesc: "Opponents above 25% HP cannot restore HP.",
