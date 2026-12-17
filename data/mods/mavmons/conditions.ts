@@ -80,8 +80,8 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
             this.damage(pokemon.baseMaxhp / modifier, pokemon);
         }
     },
-		onFieldEnd() {
-			this.add('-fieldend', 'Baleful Omen');
+		onSideEnd() {
+			this.add('-sideend', 'Baleful Omen');
 			this.add('-message', 'The lightning fades.');
 		},
     },
@@ -202,4 +202,42 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
             }
         },
     },
+	bookofnaga: {
+		name: "Book of Naga",
+		onSourceModifyDamage(damage, source, target, move) {
+			this.debug('Book of Naga reduced damage by 20%');
+			return this.chainModify(0.8);
+		},
+		onDamagingHit(damage, target, source, move) {
+			target.removeVolatile('bookofnaga');
+		},
+		onStart(target) {
+			this.add('-start', target, 'Book of Naga');
+		},
+		onEnd(target) {
+			this.add('-end', target, 'Book of Naga');
+		},
+	},
+	rallyspectrum: {
+    name: "Rally Spectrum",
+		onSideStart(side, source) {
+			this.effectState.source = source;
+			this.add('-sidestart', side, 'Rally Spectrum');
+			this.add('-message', 'Rally Spectrum fills the battlefield!');
+		},
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.category !== 'Status') {
+				return this.chainModify(1.05);
+			}
+		},
+		onSourceModifyDamage(damage, source, target, move) {
+			if (move.category !== 'Status') {
+				return this.chainModify(0.95);
+			}
+		},
+		onSideEnd(side) {
+			this.add('-sideend', side, 'Rally Spectrum');
+			this.add('-message', 'Rally Spectrum fades away!');
+		},
+	},
 };

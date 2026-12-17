@@ -207,7 +207,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		name: "Disarm",
 		pp: 15,
 		priority: 1,
-		flags: {protect: 1, mirror: 1},
+		flags: {protect: 1, mirror: 1, bypasssub: 1},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Charm", target);
@@ -1978,10 +1978,13 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Blizzard", target);
 		},
+		secondary: {
+			chance: 0.00012207031,
+			status: 'frz',
+		},
 		pp: 5,
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, wind: 1},
-		secondary: null,
 		target: "normal",
 		type: "Flying",
 		contestType: "Cool",
@@ -2310,7 +2313,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		name: "WinningSmile",
 		pp: 15,
 		priority: 1,
-		flags: {protect: 1, mirror: 1},
+		flags: {protect: 1, mirror: 1, bypasssub: 1},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Charm", target);
@@ -2589,7 +2592,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	flowerscroll: {
 		num: -78,
 		accuracy: 100,
-		basePower: 0,
+		basePower: 60,
 		category: "Special",
 		name: "Flower Scroll",
 		shortDesc: "+1 Priority. Hits twice.",
@@ -2630,6 +2633,282 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		type: "Dark",
 		contestType: "Cool",
 	},
+	bronzesword: {
+		num: -80,
+		accuracy: 100,
+		basePower: 40,
+		category: "Physical",
+		name: "Bronze Sword",
+		shortDesc: "After use, swaps to Levin Sword.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Slash", target);
+		},
+		onAfterMove(pokemon) {
+			const index = pokemon.moveSlots.findIndex(
+				slot => slot.id === 'bronzesword'
+			);
+
+			if (index < 0) return;
+
+			const slot = pokemon.moveSlots[index];
+			const baseSlot = pokemon.baseMoveSlots[index];
+
+			slot.id = 'levinsword';
+			slot.move = 'Levin Sword';
+
+			baseSlot.id = 'levinsword';
+			baseSlot.move = 'Levin Sword';
+
+			pokemon.m.secondMoveUses = 0;
+		},
+		pp: 10,
+		priority: 1,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Steel",
+		contestType: "Cool",
+	},
+	levinsword: {
+		num: -81,
+		accuracy: 100,
+		basePower: 140,
+		category: "Physical",
+		name: "Levin Sword",
+		shortDesc: "Swaps back to Bronze Sword after 2 uses.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Slash", target);
+		},
+		onAfterMove(pokemon) {
+			pokemon.m.secondMoveUses = (pokemon.m.secondMoveUses || 0) + 1;
+
+			if (pokemon.m.secondMoveUses >= 2) {
+				const index = pokemon.moveSlots.findIndex(
+					slot => slot.id === 'levinsword'
+				);
+
+				if (index < 0) return;
+
+				const slot = pokemon.moveSlots[index];
+				const baseSlot = pokemon.baseMoveSlots[index];
+
+				slot.id = 'bronzesword';
+				slot.move = 'Bronze Sword';
+
+				baseSlot.id = 'bronzesword';
+				baseSlot.move = 'Bronze Sword';
+
+				pokemon.m.secondMoveUses = 0;
+			}
+		},
+		pp: 10,
+		priority: 1,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Electric",
+		contestType: "Cool",
+	},
+	elthunder: {
+		num: -82,
+		accuracy: 100,
+		basePower: 60,
+		category: "Special",
+		name: "Elthunder",
+		shortDesc: "+1 Priority.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Thunder Shock", target);
+		},
+		pp: 15,
+		priority: 1,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Electric",
+		contestType: "Cool",
+	},
+	arcfire: {
+		num: -83,
+		accuracy: 100,
+		basePower: 100,
+		category: "Special",
+		name: "arcfire",
+		shortDesc: "Traps and damages foe for 1/8th max HP for 1 turn.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Earth Power", target);
+		},
+		pp: 5,
+		volatileStatus: 'partiallytrapped',
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Fire",
+		contestType: "Cool",
+	},
+	elwind: {
+		num: -84,
+		accuracy: 100,
+		basePower: 50,
+		category: "Special",
+		name: "Elwind",
+		shortDesc: "Hits Twice. User is Airborne for 3 turns if not already.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Air Slash", target);
+		},
+		pp: 5,
+		volatileStatus: 'elwind',
+		onTry(source, target, move) {
+			if (source.volatiles['smackdown'] || source.volatiles['ingrain']) return false;
+
+			// Additional Gravity check for Z-move variant
+			if (this.field.getPseudoWeather('Gravity')) {
+				this.add('cant', source, 'move: Gravity', move);
+				return null;
+			}
+		},
+		onHit(target, source) {
+				if (!source.volatiles['elwind']) {
+					source.addVolatile('elwind');
+				}
+			},
+		condition: {
+			duration: 3,
+			onStart(target) {
+				this.add('-start', target, 'Elwind');
+			},
+			onImmunity(type) {
+				if (type === 'Ground') return false;
+			},
+			onResidualOrder: 18,
+			onEnd(target) {
+				this.add('-end', target, 'Elwind');
+			},
+		},
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		multihit: 2,
+		target: "normal",
+		type: "Flying",
+		contestType: "Cool",
+	},
+	nosferatu: {
+		num: -85,
+		accuracy: 100,
+		basePower: 90,
+		category: "Special",
+		name: "Nosferatu",
+		shortDesc: "Recovers 50% of damage dealt.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Dark Void", target);
+			this.add('-anim', source, "Absorb", target);
+		},
+		pp: 5,
+		drain: [1, 2],
+		flags: {protect: 1, mirror: 1, metronome: 1, heal: 1},
+		target: "normal",
+		type: "Dark",
+		contestType: "Cool",
+	},
+	bookofnaga: {
+		num: -86,
+		accuracy: 100,
+		basePower: 140,
+		category: "Special",
+		name: "Nosferatu",
+		shortDesc: "Recovers 50% of damage dealt.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Dark Void", target);
+			this.add('-anim', source, "Absorb", target);
+		},
+		onHit(target, source) {
+			source.addVolatile('nextattackshield');
+		},
+		pp: 5,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Dark",
+		contestType: "Cool",
+	},
+	silversword: {
+		num: -87,
+		accuracy: 100,
+		basePower: 110,
+		category: "Physical",
+		name: "Silver Sword",
+		shortDesc: "No Additional Effect.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Slash", target);
+		},
+		pp: 15,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Steel",
+		contestType: "Cool",
+	},
+	blessedlance: {
+		num: -88,
+		accuracy: 100,
+		basePower: 70,
+		category: "Physical",
+		name: "Blessed Lance",
+		shortDesc: "Super Effective to Dark types and Heals 25% max HP.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Slash", target);
+		},
+		onHit(pokemon) {
+			const success = !!this.heal(this.modify(pokemon.maxhp, 0.25));
+		},
+		onEffectiveness(typeMod, target, type) {
+				if (type === 'Dark') return 1;
+			},
+		pp: 20,
+		flags: {protect: 1, mirror: 1, metronome: 1, heal: 1},
+		target: "normal",
+		type: "Steel",
+		contestType: "Cool",
+	},
+	braveaxe: {
+		num: -89,
+		accuracy: 100,
+		basePower: 65,
+		category: "Physical",
+		name: "Brave Axe",
+		shortDesc: "Hits Twice. Doubles the damage of the next incoming attack.",
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Stone Axe", target);
+		},
+		self: {
+			volatileStatus: 'braveaxe',
+		},
+		condition: {
+			noCopy: true,
+			onStart(pokemon) {
+				this.add('-singlemove', pokemon, 'Brave Axe', '[silent]');
+			},
+			onAccuracy() {
+				return true;
+			},
+			onSourceModifyDamage() {
+				return this.chainModify(2);
+			},
+			onBeforeMovePriority: 100,
+			onBeforeMove(pokemon) {
+				this.debug('removing Brave Axe drawback before attack');
+				pokemon.removeVolatile('braveaxe');
+			},
+		},
+		pp: 10,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		target: "normal",
+		type: "Steel",
+		contestType: "Cool",
+	},
+
 
 	// Below are vanilla moves altered by custom interractions
 	bounce: {
@@ -3473,17 +3752,12 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		accuracy: 100,
 		basePower: 100,
 		category: "Physical",
-		isNonstandard: "Unobtainable",
 		name: "Wicked Torque",
 		pp: 10,
 		priority: 0,
 		flags: {
 			protect: 1, failencore: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1,
 			failcopycat: 1, failmimic: 1, failinstruct: 1, nosketch: 1,
-		},
-		secondary: {
-			chance: 10,
-			status: 'slp',
 		},
 		target: "normal",
 		type: "Dark",
@@ -3493,7 +3767,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		accuracy: 100,
 		basePower: 100,
 		category: "Physical",
-		isNonstandard: "Unobtainable",
 		name: "Blazing Torque",
 		pp: 10,
 		priority: 0,
@@ -3507,6 +3780,64 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 		target: "normal",
 		type: "Fire",
+	},
+	combattorque: {
+		num: 899,
+		accuracy: 100,
+		basePower: 100,
+		category: "Physical",
+		isNonstandard: "Unobtainable",
+		name: "Combat Torque",
+		pp: 10,
+		priority: 0,
+		flags: {
+			protect: 1, failencore: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1,
+			failcopycat: 1, failmimic: 1, failinstruct: 1, nosketch: 1,
+		},
+		secondary: {
+			chance: 30,
+			status: 'par',
+		},
+		target: "normal",
+		type: "Fighting",
+	},
+	magicaltorque: {
+		num: 900,
+		accuracy: 100,
+		basePower: 100,
+		category: "Physical",
+		name: "Magical Torque",
+		pp: 10,
+		priority: 0,
+		flags: {
+			protect: 1, failencore: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1,
+			failcopycat: 1, failmimic: 1, failinstruct: 1, nosketch: 1,
+		},
+		secondary: {
+			chance: 30,
+			volatileStatus: 'confusion',
+		},
+		target: "normal",
+		type: "Fairy",
+	},
+	noxioustorque: {
+		num: 898,
+		accuracy: 100,
+		basePower: 100,
+		category: "Physical",
+		name: "Noxious Torque",
+		pp: 10,
+		priority: 0,
+		flags: {
+			protect: 1, failencore: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1,
+			failcopycat: 1, failmimic: 1, failinstruct: 1, nosketch: 1,
+		},
+		secondary: {
+			chance: 30,
+			status: 'psn',
+		},
+		target: "normal",
+		type: "Poison",
 	},
 	refresh: {
 		num: 287,

@@ -1217,4 +1217,49 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		rating: 4,
 		num: -45,
 	},
+	masterstactics: {
+		name: "Masters Tactics",
+		shortDesc: "Atk = Sp. Atk. 50% boost to Electric, Fire, Flying, Dark and Steel.",
+		onModifyAtk(atk, pokemon) {
+        return pokemon.calculateStat('spa', pokemon.boosts.atk);
+		},
+		onBasePower(basePower, attacker, defender, move) {
+			if (['Electric', 'Fire', 'Flying', 'Dark', 'Steel'].includes(move.type)) {
+				return this.chainModify(1.5);
+			}
+		},
+		rating: 4,
+		num: -46,
+	},
+	rallyspectrum: {
+		name: "Rally Spectrum",
+		shortDesc: "Set's Rally Spectrum. Until fainted, active Pokemon deal 5% more and take 5% less damage.",
+		onStart(pokemon) {
+			pokemon.side.addSideCondition('rallyspectrum', pokemon);
+		},
+		onFaint(pokemon) {
+			const state = pokemon.side.sideConditions.rallyspectrum;
+			if (state?.source === pokemon) {
+				pokemon.side.removeSideCondition('rallyspectrum');
+			}
+		},
+		rating: 4,
+		num: -47,
+	},
+	superserenegrace: {
+		name: "Super Serene Grace",
+		shortDesc: "It's so serene.",
+		onModifyMovePriority: -2,
+		onModifyMove(move) {
+			if (move.secondaries) {
+				this.debug('doubling secondary chance');
+				for (const secondary of move.secondaries) {
+					if (secondary.chance) secondary.chance *= 10000;
+				}
+			}
+			if (move.self?.chance) move.self.chance *= 10000;
+		},
+		rating: 67,
+		num: -47676767,
+	},
 };

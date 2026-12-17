@@ -354,12 +354,21 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		weightkg: 75,
 	},
 	camilla: {
-		num: 2023,
+		num: 2024,
 		name: "Camilla",
 		types: ["Dragon", "Poison"],
 		gender: "F",
 		baseStats: {hp: 105, atk: 150, def: 135, spa: 80, spd: 135, spe: 105},
 		abilities: {0: "Queenly Majesty", 1: "Rose's Thorns", H: "Savage Blow"},
+		weightkg: 75,
+	},
+	robin: {
+		num: 2025,
+		name: "Robin",
+		types: ["Normal", "Ghost"],
+		gender: {M: 0.5, F: 0.5},
+		baseStats: {hp: 111, atk: 81, def: 111, spa: 151, spd: 111, spe: 101},
+		abilities: {0: "Cute Charm", 1: "Masters Tactics", H: "Rally Spectrum"},
 		weightkg: 75,
 	},
 	wochien: {
