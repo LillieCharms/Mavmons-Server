@@ -2759,6 +2759,21 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		onHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Air Slash", target);
+			source.addVolatile('elwind');
+		},
+			condition: {
+				duration: 3,
+				onStart(target) {
+					this.add('-start', target, 'Elwind');
+				},
+				onModifyPokemon(pokemon) {
+					pokemon.negateImmunity['Ground'] = true;
+				},
+				onResidualOrder: 18,
+				onEnd(target) {
+					this.add('-end', target, 'Elwind');
+				},
+			},
 		},
 		pp: 5,
 		volatileStatus: 'elwind',
@@ -2771,22 +2786,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
         }
         if (source.volatiles['elwind']) return false;
     	},
-		onHit(target, source) {
-			source.addVolatile('elwind');
-		},
-		condition: {
-			duration: 3,
-			onStart(target) {
-				this.add('-start', target, 'Elwind');
-			},
-			onModifyPokemon(pokemon) {
-				pokemon.negateImmunity['Ground'] = true;
-			},
-			onResidualOrder: 18,
-			onEnd(target) {
-				this.add('-end', target, 'Elwind');
-			},
-		},
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		multihit: 2,
 		target: "normal",
