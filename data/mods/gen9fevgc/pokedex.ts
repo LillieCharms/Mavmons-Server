@@ -1555,16 +1555,6 @@ export const Pokedex: {[speciesid: string]: ModdedSpeciesData} = {
 		weightkg: 46.5,
 		evos: ["Wigglylurk"],
 	},
-	ruffdot: {
-		num: 2099,
-		name: "Ruffdot",
-		gender: "M",
-		types: ["Grass", "Normal"],
-		baseStats: {hp: 55, atk: 77, def: 50, spa: 33, spd: 40, spe: 45},
-		abilities: {0: "Sheer Bird", 1: "Sun Bathe", H: "Robin"},
-		weightkg: 7.3,
-		evos: ["Bravitry"],
-	},
 	varantis: {
 		num: 2100,
 		name: "Varantis",

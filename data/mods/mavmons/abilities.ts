@@ -1227,7 +1227,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
             if (source === this.effectState.target) {
 				this.add('-activate', source, 'ability: Savage Blow');
                 source.side.foe.addSideCondition('savageblow');
-            }F
+            }
         },
 		name: "Savage Blow",
 		shortDesc: "User is Levitating, when KOing a target the incoming Pokemon loses 15% max HP.",

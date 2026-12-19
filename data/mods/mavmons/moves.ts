@@ -40,7 +40,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Swift", target);
 		},
 		basePowerCallback(pokemon, target, move) {
-			if (target.hasType("Flying") || target.hasAbility('levitate')) {
+			if (target.hasType("Flying") || target.hasAbility('levitate')) || target.hasAbility('rosesthorns') || target.hasAbility('savageblow') {
 				this.debug('BP doubled from Floating');
 				return move.basePower * 2;
 			}
@@ -2582,10 +2582,12 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Body Slam", target);
 		},
-		onSourceModifyDamage(damage, source, target, move) {
-			if (!target.isGrounded()) {
-				return this.chainModify(0.5);
+		basePowerCallback(pokemon, target, move) {
+			if (target.hasType("Flying") || target.hasAbility('levitate')) || target.hasAbility('rosesthorns') || target.hasAbility('savageblow') {
+				this.debug('BP reduced from Floating');
+				return move.basePower * 0.5;
 			}
+			return move.basePower;
 		},
 		pp: 10,
 		priority: 0,

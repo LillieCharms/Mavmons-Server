@@ -275,7 +275,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		types: ["Flying"],
 		gender: "M",
 		baseStats: {hp: 80, atk: 70, def: 80, spa: 175, spd: 100, spe: 115},
-		abilities: {0: "Anima Master", 1: "Divisive Resourcefulness", H: "Super Serene Grace"},
+		abilities: {0: "Anima Master", 1: "Divisive Resourcefulness", H: "Keen Eye"},
 		weightkg: 75,
 	},
 	omegashenron: {
@@ -362,7 +362,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		abilities: {0: "Queenly Majesty", 1: "Rose's Thorns", H: "Savage Blow"},
 		weightkg: 75,
 	},
-	ferobin: {
+	robin: {
 		num: 2025,
 		name: "Robin",
 		types: ["Normal", "Ghost"],

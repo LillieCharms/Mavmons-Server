@@ -4049,17 +4049,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
 		name: "Shell Fishing",
 	},
-	electricfence: {
-		shortDesc: "Attackers using contact or Electric attacks lose 1/8 max HP.",
-		onDamagingHitOrder: 1,
-		onDamagingHit(damage, target, source, move) {
-			if (move && (move.type === 'Electric' || this.checkMoveMakesContact(move, source, target, true))) {
-				this.damage(source.baseMaxhp / 8, source, target);
-			}
-		},
-		flags: {},
-		name: "Electric Fence",
-	},
 	sturdyshock: {
 		shortDesc: "Volt Absorb + Sturdy",
 		onTryHit(pokemon, target, move) {

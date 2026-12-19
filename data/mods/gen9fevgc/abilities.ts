@@ -3511,33 +3511,6 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		name: "Sheer Bird",
 		shortDesc: "Sheer Force + Early Bird",
 	},
-	robin: {
-		onModifyAtkPriority: 5,
-		onModifyAtk(atk) {
-			return this.modify(atk, 1.5);
-		},
-		onSourceModifyAccuracyPriority: -1,
-		onSourceModifyAccuracy(accuracy, target, source, move) {
-			if (move.category === 'Physical' && typeof accuracy === 'number') {
-				return this.chainModify([3277, 4096]);
-			}
-		},
-		onAfterMoveSecondarySelf(source, target, move) {
-			if (move && target && source.switchFlag !== true && target !== source && move.category === 'Physical') {
-				if (source.item || source.volatiles['gem'] || move.id === 'fling') return;
-				const yourItem = target.takeItem(source);
-				if (!yourItem) return;
-				if (!source.setItem(yourItem)) {
-					target.item = yourItem.id;
-					return;
-				}
-				this.add('-item', source, yourItem, '[from] ability: Robin', '[of] ' + target);
-			}
-		},
-		flags: {},
-		name: "Robin",
-		shortDesc: "This Pokemon's physical attacks deal 1.5x damage and steal items, but have 0.8x accuracy.",
-	},
 	quickstart: {
 		shortDesc: "On switch-in, this Pokemon's Attack and Speed are doubled for 5 turns.",
 		onStart(pokemon) {
