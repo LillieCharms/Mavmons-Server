@@ -359,6 +359,6 @@ export const Tags: {[id: IDEntry]: TagData} = {
 	ismavmon: {
 		name: "ismavmon",
 		desc: "Custom Pokemon from the Mavmons.",
-		speciesFilter: species => species.num < 0,
+		speciesFilter: species => species.num > 1999,
 	},
 };
