@@ -40,7 +40,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Swift", target);
 		},
 		basePowerCallback(pokemon, target, move) {
-			if (target.hasType("Flying") || target.hasAbility('levitate')) || target.hasAbility('rosesthorns') || target.hasAbility('savageblow') {
+			if (target.hasType("Flying") || target.hasAbility('levitate') || target.hasAbility('rosesthorns') || target.hasAbility('savageblow')) {
 				this.debug('BP doubled from Floating');
 				return move.basePower * 2;
 			}
@@ -2583,7 +2583,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Body Slam", target);
 		},
 		basePowerCallback(pokemon, target, move) {
-			if (target.hasType("Flying") || target.hasAbility('levitate')) || target.hasAbility('rosesthorns') || target.hasAbility('savageblow') {
+			if (target.hasType("Flying") || target.hasAbility('levitate') || target.hasAbility('rosesthorns') || target.hasAbility('savageblow')) {
 				this.debug('BP reduced from Floating');
 				return move.basePower * 0.5;
 			}
