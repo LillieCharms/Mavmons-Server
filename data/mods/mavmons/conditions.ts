@@ -59,33 +59,26 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 	balefulomen: {
 		name: "Baleful Omen",
 		duration: 5,
-
 		onSideStart(side, source) {
 			this.effectState.source = source;
 			this.effectState.sourceSide = source.side;
-
 			this.add('-sidestart', side, 'Baleful Omen',
 				'[from] ability: Shard of Euthymia');
 			this.add('-message', 'Thunder crackles through intense winds!');
 		},
-
 		onSideResidualOrder: 27,
 		onSideResidualSubOrder: 9,
-
 		onSideResidual(side) {
 			for (const pokemon of side.active) {
 				if (!pokemon || pokemon.fainted) continue;
-
 				const modifier =
 					!pokemon.runImmunity('Electric') ||
 					pokemon.runEffectiveness('Electric') < 0
 						? 24
 						: 16;
-
 				this.damage(pokemon.baseMaxhp / modifier, pokemon);
 			}
 		},
-
 		onSideEnd(side) {
 			this.add('-sideend', side, 'Baleful Omen');
 			this.add('-message', 'The lightning fades.');

@@ -579,8 +579,8 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		},
 	shardofeuthymia: {
 		onStart(source) {
-        	source.side.foe.addSideCondition('balefulomen', source);
-   		},
+			source.side.foe.addSideCondition('balefulomen', source, this.effect);
+		},
 		flags: {},
 		name: "Shard of Euthymia",
 		shortDesc: "On entry, applies Baleful Omen to the enemy field for 5 turns.",
@@ -739,6 +739,20 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 
 			this.add('-ability', holder, 'Divisive Resourcefulness');
 			return 0;
+		},
+		onFoeTryMove(pokemon, target, move) {
+			const healingMoves = [
+				'recover', 'roost', 'slackoff', 'softboiled',
+				'milkdrink', 'morningsun', 'synthesis',
+				'moonlight', 'shoreup', 'healorder',
+				'lifedew', 'strengthsap', 'rest',
+				'healpulse', 'pollenpuff',
+				'healingwish', 'lunarblessing', 'wish', 'herbalremedy', 'painsplit', 'nextonesonme', 'anxietypills', 'deepbreath', 'pretzeldog', 'okheal', 'betterheal'
+			];
+			
+			if (!healingMoves.includes(move.id)) return;
+
+			if (pokemon.hp <= pokemon.maxhp / 4) return;
 		},
 		name: "Divisive Resourcefulness",
 		shortDesc: "Opponents above 25% HP cannot restore HP.",
@@ -1047,7 +1061,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 			target.m.omegaTransformed = true;
 
 			target.formeChange(
-			'Omega Flowery',
+			'Flowery-Omega',
 			this.effect,
 			true
 			);
@@ -1168,24 +1182,31 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		num: -42,
 	},
 	variableweaponssystem: {
-		onPrepareHit(source, target, move) {
-			if (this.effectState.variableweaponssystem) return;
-			if (move.hasBounced || move.flags['futuremove'] ||
-				move.sourceEffect === 'snatch' || move.callsMove) return;
-			const type = move.type;
-			if (type && type !== '???' && source.getTypes().join() !== type) {
-				if (!source.setType(type)) return;
-				source.m.originalTypes = [type];
-				this.effectState.variableweaponssystem = true;
-				this.add('-start', source, 'typechange', type,
-					'[from] ability: Variable Weapons System');
-			}
-		},
-		name: "Variable Weapons System",
-		shortDesc: "Changes type when using a move, does not revert on switch.",
-		rating: 4,
-		num: -43,
-	},
+    onPrepareHit(source, target, move) {
+        if (move.hasBounced || move.flags['futuremove'] ||
+            move.sourceEffect === 'snatch' || move.callsMove) return;
+        const type = move.type;
+        if (type && type !== '???' && source.getTypes().join() !== type) {
+            if (!source.setType(type)) return;
+            // Save the type permanently for this battle
+            source.m.variableweaponssystemType = type;
+            this.add('-start', source, 'typechange', type,
+                '[from] ability: Variable Weapons System');
+        }
+    },
+    onSwitchIn(pokemon) {
+        // Restore the last Protean type after switching back in
+        const type = pokemon.m.variableweaponssystemType;
+        if (type) {
+            pokemon.setType(type);
+            this.add('-start', pokemon, 'typechange', type, '[silent]');
+        }
+    },
+    name: "Variable Weapons System",
+    shortDesc: "Changes type to match each move used. Type changes persist on switch.",
+    rating: 4,
+    num: -43,
+},
 	rosesthorns: {
 		// airborneness implemented in sim/pokemon.js:Pokemon#isGrounded
 		onDamagingHit(damage, target, source, move) {
@@ -1204,7 +1225,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		// airborneness implemented in sim/pokemon.js:Pokemon#isGrounded
 		onSourceFaint(target, source, effect) {
             if (source === this.effectState.target) {
-				this.add('-ability', pokemon, 'Savage Blow');
+				this.add('-activate', source, 'ability: Savage Blow');
                 source.side.foe.addSideCondition('savageblow');
             }F
         },

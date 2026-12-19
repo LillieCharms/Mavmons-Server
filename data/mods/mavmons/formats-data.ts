@@ -127,7 +127,7 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
 	},
-	robin: {
+	ferobin: {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
 	},

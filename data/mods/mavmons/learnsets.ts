@@ -641,7 +641,6 @@ export const Learnsets: {[speciesid: string]: LearnsetData} = {
 			sludgewave: ["9L1"],
 			tailslap: ["9L1"],
 			tailwhip: ["9L1"],
-			toxicspikes: ["9L1"],
 			twineedle: ["9L1"],
 			venoshock: ["9L1"],
 			vitalthrow: ["9L1"],

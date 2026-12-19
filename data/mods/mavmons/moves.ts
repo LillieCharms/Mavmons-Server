@@ -1979,7 +1979,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Blizzard", target);
 		},
 		secondary: {
-			chance: 0.00012207031,
+			chance: 0.01220703125,
 			status: 'frz',
 		},
 		pp: 5,
@@ -2582,7 +2582,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Body Slam", target);
 		},
-		onModifyDamage(damage, source, target) {
+		onSourceModifyDamage(damage, source, target, move) {
 			if (!target.isGrounded()) {
 				return this.chainModify(0.5);
 			}
