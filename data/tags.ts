@@ -356,4 +356,9 @@ export const Tags: {[id: IDEntry]: TagData} = {
 		name: "Max PP",
 		moveNumCol: move => move.pp,
 	},
+	ismavmon: {
+		name: "ismavmon",
+		desc: "Custom Pokemon from the Mavmons.",
+		speciesFilter: species => species.num < 0,
+	},
 };
