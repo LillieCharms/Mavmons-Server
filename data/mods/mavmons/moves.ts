@@ -2738,7 +2738,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		accuracy: 100,
 		basePower: 100,
 		category: "Special",
-		name: "arcfire",
+		name: "Arcfire",
 		shortDesc: "Traps and damages foe for 1/8th max HP for 1 turn.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');

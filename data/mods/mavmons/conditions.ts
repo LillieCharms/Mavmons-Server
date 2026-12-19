@@ -211,7 +211,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			target.removeVolatile('bookofnaga');
 		},
 		onStart(target) {
-			this.add('-start', target, 'Book of Naga');
+			this.add('-start', target, 'Book of Naga');  
 		},
 		onEnd(target) {
 			this.add('-end', target, 'Book of Naga');
@@ -227,14 +227,14 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		},
 		onBasePower(basePower, attacker, defender, move) {
 			if (move.category !== 'Status') {
-				//return this.chainModify(1.05);
-				return this.chainModify(1.5);
+				return this.chainModify(1.05);
+				//return this.chainModify(1.5);
 			}
 		},
 		onSourceModifyDamage(damage, source, target, move) {
 			if (move.category !== 'Status') {
-				//return this.chainModify(0.95);
-				return this.chainModify(0.5);
+				return this.chainModify(0.95);
+				//return this.chainModify(0.5);
 			}
 		},
 		onSideEnd(side) {
