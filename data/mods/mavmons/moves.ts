@@ -2774,7 +2774,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 					this.add('-end', target, 'Elwind');
 				},
 			},
-		},
 		pp: 5,
 		volatileStatus: 'elwind',
 		onTry(source, target, move) {
