@@ -731,14 +731,12 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		onStart(pokemon) {
         this.add('-ability', pokemon, 'Divisive Resourcefulness');
     	},
-		onAnyTryHeal(damage, target, source, effect) {
+		onFoeTryHeal(damage, target, source, effect) {
 			const holder = this.effectState.target;
-			// Don't block the ability holder's own healing.
-			if (target === holder) return;
-			// Only block foes.
-			if (target.side === holder.side) return;
+
 			// Allow healing at 25% HP or below.
 			if (target.hp <= target.maxhp / 4) return;
+
 			this.add('-ability', holder, 'Divisive Resourcefulness');
 			return 0;
 		},
@@ -833,11 +831,6 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
         this.add('-ability', pokemon, 'Quick Super Jump');
 
         this.heal(Math.floor(pokemon.maxhp / 2), pokemon);
-
-        if (pokemon.status) {
-            this.add('-curestatus', pokemon, pokemon.status);
-            pokemon.setStatus('');
-        }
     },
 	name: "Quick Super Jump",
     shortDesc: "Once per battle, when switched out if below 50% HP, heal 50% HP and cure status.",
@@ -1165,7 +1158,6 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 						: Math.floor(target.maxhp / (target.status === 'brn' ? 16 : 8));
 					
 					this.damage(damage, target, pokemon, this.effect);
-					this.add('-activate', pokemon, 'ability: Advantage');
 				}
 			}
 		},
@@ -1178,12 +1170,15 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 	variableweaponssystem: {
 		onPrepareHit(source, target, move) {
 			if (this.effectState.variableweaponssystem) return;
-			if (move.hasBounced || move.flags['futuremove'] || move.sourceEffect === 'snatch' || move.callsMove) return;
+			if (move.hasBounced || move.flags['futuremove'] ||
+				move.sourceEffect === 'snatch' || move.callsMove) return;
 			const type = move.type;
 			if (type && type !== '???' && source.getTypes().join() !== type) {
 				if (!source.setType(type)) return;
+				source.m.originalTypes = [type];
 				this.effectState.variableweaponssystem = true;
-				this.add('-start', source, 'typechange', type, '[from] ability: Variable Weapons System');
+				this.add('-start', source, 'typechange', type,
+					'[from] ability: Variable Weapons System');
 			}
 		},
 		name: "Variable Weapons System",
@@ -1209,8 +1204,9 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		// airborneness implemented in sim/pokemon.js:Pokemon#isGrounded
 		onSourceFaint(target, source, effect) {
             if (source === this.effectState.target) {
+				this.add('-ability', pokemon, 'Savage Blow');
                 source.side.foe.addSideCondition('savageblow');
-            }
+            }F
         },
 		name: "Savage Blow",
 		shortDesc: "User is Levitating, when KOing a target the incoming Pokemon loses 15% max HP.",
@@ -1218,8 +1214,11 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		num: -45,
 	},
 	masterstactics: {
-		name: "Masters Tactics",
+		name: "Master's Tactics",
 		shortDesc: "Atk = Sp. Atk. 50% boost to Electric, Fire, Flying, Dark and Steel.",
+		onStart(pokemon) {
+        this.add('-ability', pokemon, "Master's Tactics");
+    	},
 		onModifyAtk(atk, pokemon) {
         return pokemon.calculateStat('spa', pokemon.boosts.atk);
 		},

@@ -275,7 +275,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		types: ["Flying"],
 		gender: "M",
 		baseStats: {hp: 80, atk: 70, def: 80, spa: 175, spd: 100, spe: 115},
-		abilities: {0: "Anima Master", 1: "Divisive Resourcefulness", H: "Keen Eye"},
+		abilities: {0: "Anima Master", 1: "Divisive Resourcefulness", H: "Super Serene Grace"},
 		weightkg: 75,
 	},
 	omegashenron: {
@@ -323,7 +323,7 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		abilities: {0: "Fragile Dream"},
 		weightkg: 75,
 	},
-	omegaflowery: {
+	floweryomega: {
 		num: 2021,
 		name: "Flowery-Omega",
 		baseSpecies: "Flowery",
@@ -362,13 +362,13 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		abilities: {0: "Queenly Majesty", 1: "Rose's Thorns", H: "Savage Blow"},
 		weightkg: 75,
 	},
-	robin: {
+	ferobin: {
 		num: 2025,
 		name: "Robin",
 		types: ["Normal", "Ghost"],
 		gender: {M: 0.5, F: 0.5},
 		baseStats: {hp: 111, atk: 81, def: 111, spa: 151, spd: 111, spe: 101},
-		abilities: {0: "Cute Charm", 1: "Masters Tactics", H: "Rally Spectrum"},
+		abilities: {0: "Cute Charm", 1: "Master's Tactics", H: "Rally Spectrum"},
 		weightkg: 75,
 	},
 	wochien: {

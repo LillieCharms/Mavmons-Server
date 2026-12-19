@@ -253,10 +253,13 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		onStart(pokemon) {
 			for (const moveSlot of pokemon.moveSlots) {
 				if (moveSlot.id === 'chargeup') {
-					moveSlot.id = 'specialweaponcharge';
-					moveSlot.move = this.dex.moves.get('specialweaponcharge').name;
+					moveSlot.id = 'specialweaponscharge';
+					moveSlot.move = this.dex.moves.get('specialweaponscharge').name;
 				}
 			}
+		},
+		onTakeItem(item, source) {
+			return false;
 		},
 		itemUser: ["X"],
 		num: -15,

@@ -57,34 +57,40 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		},
 	},
 	balefulomen: {
-        name: "Baleful Omen",
-        duration: 5,
-        onSideStart(field, source) {
-            this.effectState.source = source;
-    		this.effectState.sourceSide = source.side;
-            this.add('-fieldstart', 'Baleful Omen', '[from] ability: Shard of Euthymia');
-			this.add('-message', 'Thunder crackles through intense winds!');
-			
-        },
+		name: "Baleful Omen",
+		duration: 5,
 
-        onResidualOrder: 27,
-        onResidualSubOrder: 9,
-        onSideResidual(side) {
-        for (const pokemon of side.active) {
-            if (!pokemon || pokemon.fainted) continue;
-            const modifier =
-                !pokemon.runImmunity('Electric') ||
-                pokemon.runEffectiveness('Electric') < 0
-                    ? 24
-                    : 16;
-            this.damage(pokemon.baseMaxhp / modifier, pokemon);
-        }
-    },
-		onSideEnd() {
-			this.add('-sideend', 'Baleful Omen');
+		onSideStart(side, source) {
+			this.effectState.source = source;
+			this.effectState.sourceSide = source.side;
+
+			this.add('-sidestart', side, 'Baleful Omen',
+				'[from] ability: Shard of Euthymia');
+			this.add('-message', 'Thunder crackles through intense winds!');
+		},
+
+		onSideResidualOrder: 27,
+		onSideResidualSubOrder: 9,
+
+		onSideResidual(side) {
+			for (const pokemon of side.active) {
+				if (!pokemon || pokemon.fainted) continue;
+
+				const modifier =
+					!pokemon.runImmunity('Electric') ||
+					pokemon.runEffectiveness('Electric') < 0
+						? 24
+						: 16;
+
+				this.damage(pokemon.baseMaxhp / modifier, pokemon);
+			}
+		},
+
+		onSideEnd(side) {
+			this.add('-sideend', side, 'Baleful Omen');
 			this.add('-message', 'The lightning fades.');
 		},
-    },
+	},
 	smashrage: {
 		name: "Smash Rage",
 		onStart(pokemon) {
@@ -222,17 +228,20 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
     name: "Rally Spectrum",
 		onSideStart(side, source) {
 			this.effectState.source = source;
-			this.add('-sidestart', side, 'Rally Spectrum');
-			this.add('-message', 'Rally Spectrum fills the battlefield!');
+			this.add('-sidestart', side, 'Rally Spectrum',
+				'[from] ability: Rally Spectrum');
+			this.add('-message', 'Robin casted Rally Spectrum over the party!');
 		},
 		onBasePower(basePower, attacker, defender, move) {
 			if (move.category !== 'Status') {
-				return this.chainModify(1.05);
+				//return this.chainModify(1.05);
+				return this.chainModify(1.5);
 			}
 		},
 		onSourceModifyDamage(damage, source, target, move) {
 			if (move.category !== 'Status') {
-				return this.chainModify(0.95);
+				//return this.chainModify(0.95);
+				return this.chainModify(0.5);
 			}
 		},
 		onSideEnd(side) {

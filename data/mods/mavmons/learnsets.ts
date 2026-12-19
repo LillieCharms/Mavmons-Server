@@ -832,7 +832,7 @@ export const Learnsets: {[speciesid: string]: LearnsetData} = {
 			nohrianacrobatics: ["9L1"],
 		},
 	},
-	robin: {
+	ferobin: {
 		learnset: {
 			aromatherapy: ["9L1"],
 			curse: ["9L1"],

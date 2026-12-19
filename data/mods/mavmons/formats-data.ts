@@ -11,10 +11,6 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
 	},
-	benben: {
-		tier: "MV Ubers Extra",
-		doublesTier: "DMV Ubers",
-	},
 	zeya: {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
@@ -83,10 +79,6 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
 	},
-	ryukosyncronized: {
-		tier: "MV Ubers Extra",
-		doublesTier: "DMV Ubers",
-	},
 	raidenshogun: {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
@@ -121,10 +113,6 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 	},
 	flowery: {
 		tier: "MV Ubers",
-		doublesTier: "DMV Ubers",
-	},
-	omegaflowery: {
-		tier: "MV Ubers Extra",
 		doublesTier: "DMV Ubers",
 	},
 	basil: {

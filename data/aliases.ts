@@ -165,7 +165,6 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	arcelectric: "Arceus-Electric",
 	arcfairy: "Arceus-Fairy",
 	arcfighting: "Arceus-Fighting",
-	arcfire: "Arceus-Fire",
 	arcflying: "Arceus-Flying",
 	arcghost: "Arceus-Ghost",
 	arcgrass: "Arceus-Grass",

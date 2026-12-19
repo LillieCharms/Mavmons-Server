@@ -2546,11 +2546,11 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		boosts: {
 			spa: 1,
 		},
-		target: "normal",
+		target: "self",
 		type: "Normal",
 		contestType: "Cool",
 	},
-	specialweaponcharge: {
+	specialweaponscharge: {
 		num: -76,
 		accuracy: true,
 		basePower: 0,
@@ -2565,9 +2565,9 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		boosts: {
-			spe: 2,
+			spa: 2,
 		},
-		target: "normal",
+		target: "self",
 		type: "Normal",
 		contestType: "Cool",
 	},
@@ -2580,7 +2580,12 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Deals Half damage to airborne targets.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', source, "Stomp", target);
+			this.add('-anim', source, "Body Slam", target);
+		},
+		onModifyDamage(damage, source, target) {
+			if (!target.isGrounded()) {
+				return this.chainModify(0.5);
+			}
 		},
 		pp: 10,
 		priority: 0,
@@ -2642,7 +2647,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "After use, swaps to Levin Sword.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', source, "Slash", target);
+			this.add('-anim', source, "Cut", target);
 		},
 		onAfterMove(pokemon) {
 			const index = pokemon.moveSlots.findIndex(
@@ -2663,7 +2668,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			pokemon.m.secondMoveUses = 0;
 		},
 		pp: 10,
-		priority: 1,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		target: "normal",
 		type: "Steel",
@@ -2673,12 +2677,13 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		num: -81,
 		accuracy: 100,
 		basePower: 140,
-		category: "Physical",
+		category: "Special",
 		name: "Levin Sword",
 		shortDesc: "Swaps back to Bronze Sword after 2 uses.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Slash", target);
+			this.add('-anim', source, "Thunderbolt", target);
 		},
 		onAfterMove(pokemon) {
 			pokemon.m.secondMoveUses = (pokemon.m.secondMoveUses || 0) + 1;
@@ -2703,7 +2708,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			}
 		},
 		pp: 10,
-		priority: 1,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		target: "normal",
 		type: "Electric",
@@ -2752,33 +2756,31 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		category: "Special",
 		name: "Elwind",
 		shortDesc: "Hits Twice. User is Airborne for 3 turns if not already.",
-		onPrepareHit(target, source, move) {
+		onHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Air Slash", target);
 		},
 		pp: 5,
 		volatileStatus: 'elwind',
 		onTry(source, target, move) {
-			if (source.volatiles['smackdown'] || source.volatiles['ingrain']) return false;
+        if ( source.volatiles['smackdown'] || source.volatiles['ingrain']) return false;
 
-			// Additional Gravity check for Z-move variant
-			if (this.field.getPseudoWeather('Gravity')) {
-				this.add('cant', source, 'move: Gravity', move);
-				return null;
-			}
-		},
+        if (this.field.getPseudoWeather('Gravity')) {
+            this.add('cant', source, 'move: Gravity', move);
+            return null;
+        }
+        if (source.volatiles['elwind']) return false;
+    	},
 		onHit(target, source) {
-				if (!source.volatiles['elwind']) {
-					source.addVolatile('elwind');
-				}
-			},
+			source.addVolatile('elwind');
+		},
 		condition: {
 			duration: 3,
 			onStart(target) {
 				this.add('-start', target, 'Elwind');
 			},
-			onImmunity(type) {
-				if (type === 'Ground') return false;
+			onModifyPokemon(pokemon) {
+				pokemon.negateImmunity['Ground'] = true;
 			},
 			onResidualOrder: 18,
 			onEnd(target) {
@@ -2815,20 +2817,19 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		accuracy: 100,
 		basePower: 140,
 		category: "Special",
-		name: "Nosferatu",
-		shortDesc: "Recovers 50% of damage dealt.",
+		name: "Book Of Naga",
+		shortDesc: "Reduces damage of next attack by 20%.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', source, "Dark Void", target);
-			this.add('-anim', source, "Absorb", target);
+			this.add('-anim', source, "Dazzling Gleam", target);
 		},
 		onHit(target, source) {
-			source.addVolatile('nextattackshield');
+			source.addVolatile('bookofnaga');
 		},
 		pp: 5,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		target: "normal",
-		type: "Dark",
+		type: "Fairy",
 		contestType: "Cool",
 	},
 	silversword: {
@@ -2859,8 +2860,8 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Slash", target);
 		},
-		onHit(pokemon) {
-			const success = !!this.heal(this.modify(pokemon.maxhp, 0.25));
+		onHit(target, source) {
+			const success = !!this.heal(this.modify(source.maxhp, 0.25));
 		},
 		onEffectiveness(typeMod, target, type) {
 				if (type === 'Dark') return 1;
@@ -2903,6 +2904,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			},
 		},
 		pp: 10,
+		multihit: 2,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		target: "normal",
 		type: "Steel",
@@ -3898,6 +3900,26 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		type: "Flying",
 		zMove: {boost: {accuracy: 1}},
 		contestType: "Cool",
+	},
+	hyperspacefury: {
+		num: 621,
+		accuracy: true,
+		basePower: 100,
+		category: "Physical",
+		name: "Hyperspace Fury",
+		pp: 5,
+		priority: 0,
+		flags: {mirror: 1, bypasssub: 1, nosketch: 1},
+		breaksProtect: true,
+		self: {
+			boosts: {
+				def: -1,
+			},
+		},
+		secondary: null,
+		target: "normal",
+		type: "Dark",
+		contestType: "Tough",
 	},
 };
 
