@@ -131,12 +131,16 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 		tier: "MV Ubers",
 		doublesTier: "DMV Ubers",
 	},
-	//x: {
-		//tier: "MV Ubers",
-		//doublesTier: "DMV Ubers",
-	//},
-	//camilla: {
-		//tier: "MV Ubers",
-		//doublesTier: "DMV Ubers",
-	//},
+	x: {
+		tier: "MV Ubers",
+		doublesTier: "DMV Ubers",
+	},
+	camilla: {
+		tier: "MV Ubers",
+		doublesTier: "DMV Ubers",
+	},
+	robin: {
+		tier: "MV Ubers",
+		doublesTier: "DMV Ubers",
+	},
 };
