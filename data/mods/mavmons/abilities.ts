@@ -1081,14 +1081,14 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 					this.effect,
 					true
 				);
-				this.add('c', 'Flowery', 'What a predictable creature!');
+				this.add('c', 'Flowery', 'What a predictable creature! I have no need for this form anymore!');
 				this.add('-formechange', pokemon, 'Flowery');
 			}
 		},
 		//hazard ignoring handled in battle-actions.ts
 		flags: {breakable: 1},
 		name: "Fragile Dream",
-		shortDesc: "The user switches out after attacking.",
+		shortDesc: "I'm your dad's best friend! Wait, fragile?",
 		rating: 4,
 		num: -38,
 	},
@@ -1108,7 +1108,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		},
 		flags: {breakable: 1},
 		name: "Flower Garden",
-		shortDesc: "Sets Grassy Terrain, boost Def/Sp.Def when in Grass.",
+		shortDesc: "Sets Grassy Terrain & boosts Def/SpD by 20% in Grassy Terrain.",
 		rating: 4,
 		num: -39,
 	},
@@ -1134,7 +1134,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		},
 		flags: {breakable: 1},
 		name: "The Truth",
-		shortDesc: "On switch, reduce foe's Def/Sp.Def by 1, 50% boost to Steel attacks.",
+		shortDesc: "Lowers foe Def/SpD by 1 on entry. 50% boost to Steel-type attacks.",
 		rating: 4,
 		num: -39,
 	},
@@ -1157,7 +1157,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		},
 		flags: {breakable: 1},
 		name: "Retaliatory Blow",
-		shortDesc: "If attacked first, users attacks do 30% more damage.",
+		shortDesc: "If attacked first, the user's attacks do 30% more damage.",
 		rating: 4,
 		num: -41,
 	},
@@ -1177,7 +1177,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		},
 		flags: {breakable: 1},
 		name: "Advantage",
-		shortDesc: "Opponent takes x2 residual damage from status ailments.",
+		shortDesc: "Foes take double damage from status ailments.",
 		rating: 4,
 		num: -42,
 	},
@@ -1203,7 +1203,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
         }
     },
     name: "Variable Weapons System",
-    shortDesc: "Changes type to match each move used. Type changes persist on switch.",
+    shortDesc: "Changes type to match the move selected, and doesn't reset after switching.",
     rating: 4,
     num: -43,
 },
@@ -1217,7 +1217,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 			}
 		},
 		name: "Rose's Thorns",
-		shortDesc: "User is Levitating, when hit by a contact move, 30% to poison attacker.",
+		shortDesc: "The user is airborne. When hit by a contact move, 30% chance to poison attacker.",
 		rating: 4,
 		num: -44,
 	},
@@ -1230,13 +1230,13 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
             }
         },
 		name: "Savage Blow",
-		shortDesc: "User is Levitating, when KOing a target the incoming Pokemon loses 15% max HP.",
+		shortDesc: "The user is airborne. After a KO, the incoming Pokemon loses 15% max HP.",
 		rating: 4,
 		num: -45,
 	},
 	masterstactics: {
 		name: "Master's Tactics",
-		shortDesc: "Atk = Sp. Atk. 50% boost to Electric, Fire, Flying, Dark and Steel.",
+		shortDesc: "Sets Atk to SpA (invest in SpA). 50% boost to Electric/Fire/Flying/Dark/Steel attacks.",
 		onStart(pokemon) {
         this.add('-ability', pokemon, "Master's Tactics");
     	},
@@ -1253,7 +1253,7 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 	},
 	rallyspectrum: {
 		name: "Rally Spectrum",
-		shortDesc: "Set's Rally Spectrum. Until fainted, active Pokemon deal 5% more and take 5% less damage.",
+		shortDesc: "On entry until user faints: your Pokemon deal 5% more damage and take 5% less.",
 		onStart(pokemon) {
 			pokemon.side.addSideCondition('rallyspectrum', pokemon);
 		},
