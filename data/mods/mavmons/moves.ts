@@ -2361,7 +2361,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			basePower: 25,
 			category: "Physical",
 			name: "Flower Crown",
-			shortDesc: "Hits 4 times.",
+			shortDesc: "Hits 4 times, supereffective on Ghost-types.",
 			pp: 5,
 			priority: 0,
 			flags: {protect: 1, mirror: 1},
@@ -2404,6 +2404,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 0,
 		category: "Status",
 		name: "Herbal Remedy",
+		shortDesc: "User restores 50% max HP, 66% in Sun.",
 		pp: 5,
 		priority: 0,
 		flags: {snatch: 1, heal: 1, metronome: 1},
@@ -2499,7 +2500,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 95,
 		category: "Special",
 		name: "Storm Tornado",
-		shortDesc: "No additional effects.",
+		shortDesc: "No additional effect.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Whirlwind", target);
@@ -2517,7 +2518,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 110,
 		category: "Special",
 		name: "Charge Shot",
-		shortDesc: "No additional effects.",
+		shortDesc: "No additional effect.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Whirlwind", target);
@@ -2535,7 +2536,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 0,
 		category: "Status",
 		name: "Charge Up",
-		shortDesc: "Boosts Sp. Atk by 1 stage.",
+		shortDesc: "Boosts the user's Sp. Atk by 1 stage.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Meditate", target);
@@ -2556,7 +2557,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 0,
 		category: "Status",
 		name: "Special Weapons Charge",
-		shortDesc: "Boosts Sp. Atk by 2 stages.",
+		shortDesc: "Boosts the user's Sp. Atk by 2 stages.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Extreme Evoboost", target);
@@ -2577,7 +2578,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 120,
 		category: "Physical",
 		name: "Trample",
-		shortDesc: "Deals Half damage to airborne targets.",
+		shortDesc: "Deals half damage to airborne targets.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Body Slam", target);
@@ -2602,7 +2603,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 60,
 		category: "Special",
 		name: "Flower Scroll",
-		shortDesc: "+1 Priority. Hits twice.",
+		shortDesc: "Usually goes first. Hits two times in one turn.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Flame Burst", target);
@@ -2621,7 +2622,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 80,
 		category: "Physical",
 		name: "Nohrian Acrobatics",
-		shortDesc: "Switches user out only on first turn.",
+		shortDesc: "Switches user out; only usable first turn out.",
 		onTry(source) {
 			if (source.activeMoveActions > 1) {
 				this.hint("Nohrian Acrobatics only works on your first turn out.");
@@ -2678,10 +2679,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 	levinsword: {
 		num: -81,
 		accuracy: 100,
-		basePower: 140,
+		basePower: 160,
 		category: "Special",
 		name: "Levin Sword",
-		shortDesc: "Swaps back to Bronze Sword after 2 uses.",
+		shortDesc: "Bronze Sword after 2 uses, count kept on switch.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Slash", target);
@@ -2721,7 +2722,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 60,
 		category: "Special",
 		name: "Elthunder",
-		shortDesc: "+1 Priority.",
+		shortDesc: "Usually goes first.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Thunder Shock", target);
@@ -2739,7 +2740,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 100,
 		category: "Special",
 		name: "Arcfire",
-		shortDesc: "Traps and damages foe for 1/8th max HP for 1 turn.",
+		shortDesc: "Traps and damages the target for 1 turn.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Earth Power", target);
@@ -2757,7 +2758,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 50,
 		category: "Special",
 		name: "Elwind",
-		shortDesc: "Hits Twice. User is Airborne for 3 turns if not already.",
+		shortDesc: "Hits twice, user becomes airborne for 3 turns.",
 		onHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Air Slash", target);
@@ -2799,7 +2800,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 90,
 		category: "Special",
 		name: "Nosferatu",
-		shortDesc: "Recovers 50% of damage dealt.",
+		shortDesc: "User recovers 50% of damage dealt.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Dark Void", target);
@@ -2818,7 +2819,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 140,
 		category: "Special",
 		name: "Book Of Naga",
-		shortDesc: "Reduces damage of next attack by 20%.",
+		shortDesc: "Reduces damage of the next attack by 20%.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Dazzling Gleam", target);
@@ -2838,7 +2839,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 110,
 		category: "Physical",
 		name: "Silver Sword",
-		shortDesc: "No Additional Effect.",
+		shortDesc: "No additional effect.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Slash", target);
@@ -2855,7 +2856,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 70,
 		category: "Physical",
 		name: "Blessed Lance",
-		shortDesc: "Super Effective to Dark types and Heals 25% max HP.",
+		shortDesc: "Supereffective to Dark-types, heals user by 25%.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Slash", target);
@@ -2878,7 +2879,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 65,
 		category: "Physical",
 		name: "Brave Axe",
-		shortDesc: "Hits Twice. Doubles the damage of the next incoming attack.",
+		shortDesc: "Two hits, user takes 2x damage until next action.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Stone Axe", target);
