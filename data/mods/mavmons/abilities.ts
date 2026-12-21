@@ -753,6 +753,10 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 			if (!healingMoves.includes(move.id)) return;
 
 			if (pokemon.hp <= pokemon.maxhp / 4) return;
+
+			this.add('-ability', this.effectState.target, 'Divisive Resourcefulness');
+			this.add('-fail', pokemon);
+			return null;
 		},
 		name: "Divisive Resourcefulness",
 		shortDesc: "Opponents above 25% HP cannot restore HP.",
@@ -1065,8 +1069,6 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 			this.effect,
 			true
 			);
-
-			this.add('-formechange', target, 'Flowery-Omega');
 		},
 		onUpdate(pokemon) {
 			if (
@@ -1082,7 +1084,6 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 					true
 				);
 				this.add('c', 'Flowery', 'What a predictable creature! I have no need for this form anymore!');
-				this.add('-formechange', pokemon, 'Flowery');
 			}
 		},
 		//hazard ignoring handled in battle-actions.ts

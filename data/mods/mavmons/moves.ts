@@ -2092,13 +2092,16 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 60,
 		category: "Physical",
 		name: "Bat Form",
-		shortDesc: "Switches the user out.",
+		shortDesc: "Switches the user out. x0.25 damage to normal types.",
 		pp: 15,
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Infernal Parade", target);
+		},
+		onNegateImmunity(pokemon, type) {
+			if (type === 'Ghost' && pokemon.hasType('Normal')) return false;
 		},
 		onEffectiveness(typeMod, target, type) {
 			if (type === 'Normal') return -2;
@@ -2503,7 +2506,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "No additional effect.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', source, "Whirlwind", target);
+			this.add('-anim', source, "Hurricane", target);
 		},
 		pp: 10,
 		priority: 0,
@@ -2521,7 +2524,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "No additional effect.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', source, "Whirlwind", target);
+			this.add('-anim', source, "Focus Blast", target);
 		},
 		pp: 15,
 		priority: 0,
@@ -2551,12 +2554,12 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		type: "Normal",
 		contestType: "Cool",
 	},
-	specialweaponscharge: {
+	specialweaponcharge: {
 		num: -76,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
-		name: "Special Weapons Charge",
+		name: "Special Weapon Charge",
 		shortDesc: "Boosts the user's Sp. Atk by 2 stages.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
@@ -2592,7 +2595,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		},
 		pp: 10,
 		priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1},
 		target: "normal",
 		type: "Dragon",
 		contestType: "Cool",
@@ -2636,7 +2639,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		selfSwitch: true,
 		pp: 20,
 		priority: 1,
-		flags: {protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1},
 		target: "normal",
 		type: "Dark",
 		contestType: "Cool",
@@ -2647,7 +2650,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 40,
 		category: "Physical",
 		name: "Bronze Sword",
-		shortDesc: "After use, swaps to Levin Sword.",
+		shortDesc: "Changes to Levin Sword (160BP/Electric) on hit.",
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Cut", target);
@@ -2746,7 +2749,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Earth Power", target);
 		},
 		pp: 5,
-		volatileStatus: 'partiallytrapped',
+		volatileStatus: 'arcfiretrap',
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		target: "normal",
 		type: "Fire",
@@ -2759,9 +2762,12 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		category: "Special",
 		name: "Elwind",
 		shortDesc: "Hits twice, user becomes airborne for 3 turns.",
-		onHit(target, source, move) {
+		multihit: 2,
+		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Air Slash", target);
+		},
+		onHit(target, source, move) {
 			source.addVolatile('elwind');
 		},
 			condition: {
@@ -2789,7 +2795,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
         if (source.volatiles['elwind']) return false;
     	},
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		multihit: 2,
 		target: "normal",
 		type: "Flying",
 		contestType: "Cool",
@@ -2862,7 +2867,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.add('-anim', source, "Slash", target);
 		},
 		onHit(target, source) {
-			const success = !!this.heal(this.modify(source.maxhp, 0.25));
+			this.heal(source.maxhp * 0.25, source);
 		},
 		onEffectiveness(typeMod, target, type) {
 				if (type === 'Dark') return 1;

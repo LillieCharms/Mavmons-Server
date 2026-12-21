@@ -216,6 +216,25 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		num: -13,
 		gen: 9,
     },
+	golisopotofjoe: {
+        name: "Goliso-Pot of Joe",
+		desc: "Boosts the power of Bug type moves by 1.2x.",
+        onPlate: "Bug",
+        onBasePower(basePower, user, target, move) {
+			if (move.type === 'Bug') {
+				return this.chainModify([4915, 4096]);
+			}
+		},
+		onTakeItem(item, pokemon, source) {
+			if ((source && source.baseSpecies.num === 2008) || pokemon.baseSpecies.num === 2008) {
+				return false;
+			}
+			return true;
+		},
+        forcedForme: "Randeez-Bug",
+		num: -16,
+		gen: 9,
+    },
 	holybreastplate: {
         name: "Holy Breastplate",
 		desc: "If Alucard, deals 20% more damage and ignores indirect damage.",
@@ -243,7 +262,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		num: 1123,
 		gen: 8,
 	},
-		armorparts: {
+	armorparts: {
 		name: "Armor Parts",
 		desc: "If X, reduce damage by 10% and changes Charge Up to Special Weapons Charge.",
 		spritenum: 753,
@@ -253,8 +272,8 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		onStart(pokemon) {
 			for (const moveSlot of pokemon.moveSlots) {
 				if (moveSlot.id === 'chargeup') {
-					moveSlot.id = 'specialweaponscharge';
-					moveSlot.move = this.dex.moves.get('specialweaponscharge').name;
+					moveSlot.id = 'specialweaponcharge';
+					moveSlot.move = this.dex.moves.get('specialweaponcharge').name;
 				}
 			}
 		},
