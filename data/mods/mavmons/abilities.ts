@@ -1258,12 +1258,6 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		onStart(pokemon) {
 			pokemon.side.addSideCondition('rallyspectrum', pokemon);
 		},
-		onFaint(pokemon) {
-			const state = pokemon.side.sideConditions.rallyspectrum;
-			if (state?.source === pokemon) {
-				pokemon.side.removeSideCondition('rallyspectrum');
-			}
-		},
 		rating: 4,
 		num: -47,
 	},

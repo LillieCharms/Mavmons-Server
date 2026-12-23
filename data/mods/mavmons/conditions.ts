@@ -62,7 +62,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		onSideStart(side, source) {
 			this.effectState.source = source;
 			this.effectState.sourceSide = source.side;
-			this.add('-fieldstart', side, 'Baleful Omen',
+			this.add('-sidestart', side, 'Baleful Omen',
 				'[from] ability: Shard of Euthymia');
 			this.add('-message', 'Thunder crackles through intense winds!');
 		},
@@ -80,7 +80,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			}
 		},
 		onSideEnd(side) {
-			this.add('-fieldend', side, 'Baleful Omen');
+			this.add('-sideend', side, 'Baleful Omen');
 			this.add('-message', 'The lightning fades.');
 		},
 	},
@@ -210,22 +210,21 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		onDamagingHit(damage, target, source, move) {
 			target.removeVolatile('bookofnaga');
 		},
-		onStart(target) {
+		onStart(target, source) {
 			this.add('-start', target, 'Book of Naga');
-			this.add('-message', `${pokemon.name} put up a shield!`);  
+			this.add('-message', `${source.name} put up a shield!`);  
 		},
-		onEnd(target) {
+		onEnd(target, ) {
 			this.add('-end', target, 'Book of Naga');
-			this.add('-message', `${pokemon.name} lost the shield from the Book of Naga!`);
+			this.add('-message', `${target.name} lost the shield from the Book of Naga!`);
 		},
 	},
 	rallyspectrum: {
     name: "Rally Spectrum",
 		onSideStart(side, source) {
 			this.effectState.source = source;
-			this.add('-fieldstart', side, 'Rally Spectrum',
-				'[from] ability: Rally Spectrum');
-			this.add('-message', 'Robin casted Rally Spectrum over the party!');
+			this.add('-sidestart', side, 'Rally Spectrum');
+			this.add('-message', `${source.name} casted Rally Spectrum over the party!`);
 		},
 		onBasePower(basePower, attacker, defender, move) {
 			if (move.category !== 'Status') {
@@ -239,6 +238,11 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 				//return this.chainModify(0.5);
 			}
 		},
+		onFaint(pokemon) {
+			if (this.effectState.source === pokemon) {
+				pokemon.side.removeSideCondition('rallyspectrum');
+			}
+		},
 		onSideEnd(side) {
 			this.add('-fieldend', side, 'Rally Spectrum');
 			this.add('-message', 'Rally Spectrum fades away!');
@@ -248,25 +252,25 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		name: 'Arcfire',
 		duration: 1,
 		onStart(pokemon, source) {
+			this.add('-start', pokemon, 'move: Arcfire');
 			this.add('-message', `${pokemon.name} became trapped in infinite frame advantage!`);
-			this.effectState.boundDivisor = 8;
 		},
 		onResidualOrder: 13,
 		onResidual(pokemon) {
-			const source = this.effectState.source;
-			if (source && (!source.isActive || source.hp <= 0 || !source.activeTurns)) {
-				delete pokemon.volatiles['arcfiretrap'];
-				this.add('-end', pokemon, 'move: Arcfire', '[silent]');
+		const source = this.effectState.source;
+			if (!source || source.fainted || source.hp <= 0 || !source.isActive) {
+				pokemon.removeVolatile('arcfiretrap');
 				return;
 			}
-			this.damage(pokemon.baseMaxhp / this.effectState.boundDivisor);
+			this.damage(pokemon.baseMaxhp / 8);
 			this.add('-message', `${pokemon.name} was hurt by Arcfire!`);
-		},
-		onEnd(pokemon) {
-			this.add('-message', `${pokemon.name} SDI'd out of the Arcfire!`);
 		},
 		onTrapPokemon(pokemon) {
 			if (this.effectState.source?.isActive) pokemon.tryTrap();
+		},
+		onEnd(pokemon) {
+			this.add('-end', pokemon, 'move: Arcfire');
+			this.add('-message', `${pokemon.name} SDI'd out of the Arcfire!`);
 		},
 	},
 };
