@@ -62,7 +62,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		onSideStart(side, source) {
 			this.effectState.source = source;
 			this.effectState.sourceSide = source.side;
-			this.add('-sidestart', side, 'Baleful Omen',
+			this.add('-fieldstart', side, 'Baleful Omen',
 				'[from] ability: Shard of Euthymia');
 			this.add('-message', 'Thunder crackles through intense winds!');
 		},
@@ -77,10 +77,11 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 						? 24
 						: 16;
 				this.damage(pokemon.baseMaxhp / modifier, pokemon);
+				this.add('-message', `${pokemon.name} was hurt by crackling thunder!`);
 			}
 		},
 		onSideEnd(side) {
-			this.add('-sideend', side, 'Baleful Omen');
+			this.add('-fieldend', side, 'Baleful Omen');
 			this.add('-message', 'The lightning fades.');
 		},
 	},
@@ -223,7 +224,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
     name: "Rally Spectrum",
 		onSideStart(side, source) {
 			this.effectState.source = source;
-			this.add('-sidestart', side, 'Rally Spectrum');
+			this.add('-fieldstart', side, 'Rally Spectrum');
 			this.add('-message', `${source.name} casted Rally Spectrum over the party!`);
 		},
 		onBasePower(basePower, attacker, defender, move) {
@@ -249,24 +250,29 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		},
 	},
 	arcfiretrap: {
-		name: 'Arcfire',
-		duration: 1,
-		onStart(pokemon, source) {
+	name: 'Arcfire',
+	duration: 2,
+		onStart(pokemon) {
 			this.add('-start', pokemon, 'move: Arcfire');
 			this.add('-message', `${pokemon.name} became trapped in infinite frame advantage!`);
 		},
 		onResidualOrder: 13,
 		onResidual(pokemon) {
-		const source = this.effectState.source;
+			const source = this.effectState.source;
 			if (!source || source.fainted || source.hp <= 0 || !source.isActive) {
 				pokemon.removeVolatile('arcfiretrap');
 				return;
 			}
-			this.damage(pokemon.baseMaxhp / 8);
+			this.damage(pokemon.baseMaxhp / 8, pokemon);
 			this.add('-message', `${pokemon.name} was hurt by Arcfire!`);
 		},
 		onTrapPokemon(pokemon) {
-			if (this.effectState.source?.isActive) pokemon.tryTrap();
+			if (this.effectState.source?.isActive) {
+				pokemon.tryTrap();
+			}
+		},
+		onSwitchOut(pokemon) {
+			pokemon.removeVolatile('arcfiretrap');
 		},
 		onEnd(pokemon) {
 			this.add('-end', pokemon, 'move: Arcfire');

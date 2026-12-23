@@ -2748,8 +2748,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Earth Power", target);
 		},
+		onHit(target, source) {
+			source.addVolatile('arcfiretrap');
+		},
 		pp: 5,
-		volatileStatus: 'arcfiretrap',
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		target: "normal",
 		type: "Fire",
